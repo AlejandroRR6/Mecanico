@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Lista Órdenes</title>
+
+</head>
+
+<body>
+
+<h1>Lista de Órdenes</h1>
+
+<br>
+
+<a href="/orden/crear">
+
+    Crear Orden
+
+</a>
+
+<br><br>
+
+<form th:action="@{/orden/mecanico}"
+      method="get">
+
+    <label>ID Mecánico:</label>
+
+    <input type="number"
+           name="mecanicoId"
+           required
+           min="1">
+
+    <button type="submit">
+
+        Buscar
+
+    </button>
+
+</form>
+
+<br>
+
+<table border="1">
+
+    <tr>
+
+        <th>ID</th>
+        <th>ID Mecánico</th>
+        <th>Número</th>
+        <th>Descripción</th>
+        <th>Estado</th>
+        <th>Fecha</th>
+        <th>Acciones</th>
+
+    </tr>
+
+    <tr th:each="orden : ${ordenes}">
+
+        <td th:text="${orden.id}"></td>
+
+        <td th:text="${orden.mecanicoId}"></td>
+
+        <td th:text="${orden.numeroOrden}"></td>
+
+        <td th:text="${orden.descripcion}"></td>
+
+        <td th:text="${orden.estadoOrden}"></td>
+
+        <td th:text="${orden.fechaAsignacion}"></td>
+
+        <td>
+
+            <a th:href=
+                       "@{/orden/editar/{id}
+       (id=${orden.id})}">
+
+                Editar
+
+            </a>
+
+            |
+
+            <a th:href=
+                       "@{/orden/eliminar/{id}
+       (id=${orden.id})}">
+
+                Eliminar
+
+            </a>
+
+        </td>
+
+    </tr>
+
+</table>
+
+</body>
+
+<hr>
+
+<div>
+
+    <a href="/mecanicos">
+        Mecánicos
+    </a>
+
+    |
+
+    <a href="/certificado/lista">
+        Certificados
+    </a>
+
+    |
+
+    <a href="/orden/lista">
+        Órdenes
+    </a>
+
+    |
+
+    <a href="/herramienta/lista">
+        Herramientas
+    </a>
+
+    |
+
+    <a href="/asignacion/lista">
+        Asignaciones
+    </a>
+
+</div>
+
+<hr>
+
+</html>

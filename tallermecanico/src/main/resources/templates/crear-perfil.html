@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Crear Perfil</title>
+
+</head>
+
+<body>
+
+<h1>Crear Perfil Mecánico</h1>
+
+<form th:action="@{/perfil/guardar}"
+      th:object="${perfil}"
+      method="post">
+
+    <label>Dirección:</label>
+
+    <input type="text"
+           th:field="*{direccion}"
+           required>
+
+    <br><br>
+
+    <label>Teléfono:</label>
+
+    <input type="text"
+           th:field="*{telefono}"
+           required>
+
+    <br><br>
+
+    <label>Correo:</label>
+
+    <input type="email"
+           th:field="*{correo}"
+           required>
+
+    <br><br>
+
+    <label>Mecánico:</label>
+
+    <select th:field="*{mecanicoId}"
+            required>
+
+        <option th:each="mecanico : ${mecanicos}"
+                th:value="${mecanico.id}"
+                th:text="${mecanico.nombreCompleto}">
+        </option>
+
+    </select>
+
+    <br><br>
+
+    <button type="submit">
+
+        Guardar Perfil
+
+    </button>
+
+</form>
+
+</body>
+
+<hr>
+
+<div>
+
+    <a href="/mecanicos">
+        Mecánicos
+    </a>
+
+    |
+
+    <a href="/certificado/lista">
+        Certificados
+    </a>
+
+    |
+
+    <a href="/orden/lista">
+        Órdenes
+    </a>
+
+    |
+
+    <a href="/herramienta/lista">
+        Herramientas
+    </a>
+
+    |
+
+    <a href="/asignacion/lista">
+        Asignaciones
+    </a>
+
+</div>
+
+<hr>
+
+</html>

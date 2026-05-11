@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Lista Perfiles</title>
+
+</head>
+
+<body>
+
+<h1>Lista de Perfiles</h1>
+
+<table border="1">
+
+    <tr>
+
+        <th>ID</th>
+        <th>Dirección</th>
+        <th>Teléfono</th>
+        <th>Correo</th>
+        <th>ID Mecánico</th>
+
+    </tr>
+
+    <tr th:each="perfil : ${perfiles}">
+
+        <td th:text="${perfil.id}"></td>
+
+        <td th:text="${perfil.direccion}"></td>
+
+        <td th:text="${perfil.telefono}"></td>
+
+        <td th:text="${perfil.correo}"></td>
+
+        <td th:text="${perfil.mecanicoId}"></td>
+
+    </tr>
+
+</table>
+
+</body>
+
+</html>

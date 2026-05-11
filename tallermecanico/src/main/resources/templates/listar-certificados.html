@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Lista Certificados</title>
+
+</head>
+
+<body>
+
+<h1>Lista de Certificados</h1>
+
+<br>
+
+<a href="/certificado/crear">
+
+    Crear Certificado
+
+</a>
+
+<br><br>
+
+<table border="1">
+
+    <tr>
+
+        <th>ID</th>
+        <th>ID Mecánico</th>
+        <th>Número</th>
+        <th>Vencimiento</th>
+        <th>Estado</th>
+        <th>Nivel</th>
+        <th>Acciones</th>
+
+    </tr>
+
+    <tr th:each="certificado : ${certificados}">
+
+        <td th:text="${certificado.id}"></td>
+
+        <td th:text="${certificado.mecanicoId}"></td>
+
+        <td th:text="${certificado.numeroCertificado}"></td>
+
+        <td th:text="${certificado.fechaVencimiento}"></td>
+
+        <td th:text="${certificado.estadoCertificado}"></td>
+
+        <td th:text="${certificado.nivelCertificacion}"></td>
+
+        <td>
+
+            <a th:href=
+                       "@{/certificado/editar/{id}
+       (id=${certificado.id})}">
+
+                Editar
+
+            </a>
+
+            |
+
+            <a th:href=
+                       "@{/certificado/eliminar/{id}
+       (id=${certificado.id})}">
+
+                Eliminar
+
+            </a>
+
+        </td>
+
+    </tr>
+
+</table>
+
+</body>
+
+<hr>
+
+<div>
+
+    <a href="/mecanicos">
+        Mecánicos
+    </a>
+
+    |
+
+    <a href="/certificado/lista">
+        Certificados
+    </a>
+
+    |
+
+    <a href="/orden/lista">
+        Órdenes
+    </a>
+
+    |
+
+    <a href="/herramienta/lista">
+        Herramientas
+    </a>
+
+    |
+
+    <a href="/asignacion/lista">
+        Asignaciones
+    </a>
+
+</div>
+
+<hr>
+
+</html>

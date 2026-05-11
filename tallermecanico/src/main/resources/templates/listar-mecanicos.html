@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Lista Mecánicos</title>
+
+    <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+            rel="stylesheet">
+
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-4">
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark rounded mb-4 px-3">
+
+        <a class="navbar-brand text-white"
+           href="/mecanicos">
+
+            Taller Mecánico
+
+        </a>
+
+        <div class="navbar-nav">
+
+            <a class="nav-link text-white"
+               href="/mecanicos">
+
+                Mecánicos
+
+            </a>
+
+            <a class="nav-link text-white"
+               href="/certificado/lista">
+
+                Certificados
+
+            </a>
+
+            <a class="nav-link text-white"
+               href="/orden/lista">
+
+                Órdenes
+
+            </a>
+
+            <a class="nav-link text-white"
+               href="/herramienta/lista">
+
+                Herramientas
+
+            </a>
+
+            <a class="nav-link text-white"
+               href="/asignacion/lista">
+
+                Asignaciones
+
+            </a>
+
+        </div>
+
+    </nav>
+
+    <!-- TITULO -->
+
+    <h1 class="text-center mb-4">
+
+        Lista de Mecánicos
+
+    </h1>
+
+    <!-- BOTON CREAR -->
+
+    <a class="btn btn-success mb-3"
+       href="/crear">
+
+        Crear Mecánico
+
+    </a>
+
+    <!-- TABLA -->
+
+    <table class="table table-striped table-bordered table-hover">
+
+        <thead class="table-dark">
+
+        <tr>
+
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Fecha Contratación</th>
+            <th>Especialidad</th>
+            <th>Activo</th>
+            <th>Acciones</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        <tr th:each="mecanico : ${mecanicos}">
+
+            <td th:text="${mecanico.id}"></td>
+
+            <td th:text="${mecanico.nombreCompleto}">
+            </td>
+
+            <td th:text="${mecanico.fechaContratacion}">
+            </td>
+
+            <td th:text="${mecanico.tipoEspecialidad}">
+            </td>
+
+            <td th:text="${mecanico.activo}">
+            </td>
+
+            <td>
+
+                <!-- EDITAR -->
+
+                <a class="btn btn-warning btn-sm"
+
+                   th:href=
+                           "@{/editar/{id}
+                   (id=${mecanico.id})}">
+
+                    Editar
+
+                </a>
+
+                <!-- ELIMINAR -->
+
+                <a class="btn btn-danger btn-sm"
+
+                   onclick=
+                           "return confirm(
+                   '¿Seguro que deseas eliminar este mecánico?')"
+
+                   th:href=
+                           "@{/eliminar/{id}
+                   (id=${mecanico.id})}">
+
+                    Eliminar
+
+                </a>
+
+            </td>
+
+        </tr>
+
+        </tbody>
+
+    </table>
+
+</div>
+
+</body>
+
+</html>

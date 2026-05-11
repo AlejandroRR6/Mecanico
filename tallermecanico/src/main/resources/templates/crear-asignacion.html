@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Asignar Herramienta</title>
+
+</head>
+
+<body>
+
+<h1>Asignar Herramienta</h1>
+
+<form th:action="@{/asignacion/guardar}"
+      th:object="${asignacion}"
+      method="post">
+
+    <label>Mecánico:</label>
+
+    <select th:field="*{mecanicoId}"
+            required>
+
+        <option th:each="m : ${mecanicos}"
+                th:value="${m.id}"
+                th:text="${m.nombreCompleto}">
+        </option>
+
+    </select>
+
+    <br><br>
+
+    <label>Herramienta:</label>
+
+    <select th:field="*{herramientaId}"
+            required>
+
+        <option th:each="h : ${herramientas}"
+                th:value="${h.id}"
+                th:text="${h.nombreHerramienta}">
+        </option>
+
+    </select>
+
+    <br><br>
+
+    <label>Fecha Asignación:</label>
+
+    <input type="date"
+           th:field="*{fechaAsignacion}"
+           required>
+
+    <br><br>
+
+    <label>Estado:</label>
+
+    <select th:field="*{estadoUso}"
+            required>
+
+        <option th:each="estado : ${estados}"
+                th:value="${estado}"
+                th:text="${estado}">
+        </option>
+
+    </select>
+
+    <br><br>
+
+    <label>Prioridad:</label>
+
+    <input type="text"
+           th:field="*{prioridadUso}"
+           required>
+
+    <br><br>
+
+    <button type="submit">
+
+        Guardar
+
+    </button>
+
+</form>
+
+</body>
+
+<hr>
+
+<div>
+
+    <a href="/mecanicos">
+        Mecánicos
+    </a>
+
+    |
+
+    <a href="/certificado/lista">
+        Certificados
+    </a>
+
+    |
+
+    <a href="/orden/lista">
+        Órdenes
+    </a>
+
+    |
+
+    <a href="/herramienta/lista">
+        Herramientas
+    </a>
+
+    |
+
+    <a href="/asignacion/lista">
+        Asignaciones
+    </a>
+
+</div>
+
+<hr>
+
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Editar Certificado</title>
+
+</head>
+
+<body>
+
+<h1>Editar Certificado</h1>
+
+<form th:action=
+              "@{/certificado/actualizar}"
+
+      th:object="${certificado}"
+
+      method="post">
+
+    <input type="hidden"
+           th:field="*{id}">
+
+    <label>Mecánico:</label>
+
+    <select th:field="*{mecanicoId}"
+            required>
+
+        <option th:each="mecanico : ${mecanicos}"
+                th:value="${mecanico.id}"
+                th:text="${mecanico.nombreCompleto}">
+        </option>
+
+    </select>
+
+    <br><br>
+
+    <label>Número Certificado:</label>
+
+    <input type="text"
+           th:field="*{numeroCertificado}"
+           required>
+
+    <br><br>
+
+    <label>Fecha Vencimiento:</label>
+
+    <input type="date"
+           th:field="*{fechaVencimiento}"
+           required>
+
+    <br><br>
+
+    <label>Estado:</label>
+
+    <select th:field="*{estadoCertificado}"
+            required>
+
+        <option th:each="estado : ${estados}"
+                th:value="${estado}"
+                th:text="${estado}">
+        </option>
+
+    </select>
+
+    <br><br>
+
+    <label>Nivel Certificación:</label>
+
+    <input type="text"
+           th:field="*{nivelCertificacion}"
+           required>
+
+    <br><br>
+
+    <button type="submit">
+
+        Actualizar
+
+    </button>
+
+</form>
+
+</body>
+
+<hr>
+
+<div>
+
+    <a href="/mecanicos">
+        Mecánicos
+    </a>
+
+    |
+
+    <a href="/certificado/lista">
+        Certificados
+    </a>
+
+    |
+
+    <a href="/orden/lista">
+        Órdenes
+    </a>
+
+    |
+
+    <a href="/herramienta/lista">
+        Herramientas
+    </a>
+
+    |
+
+    <a href="/asignacion/lista">
+        Asignaciones
+    </a>
+
+</div>
+
+<hr>
+
+</html>
