@@ -8,6 +8,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 public class HerramientaController {
@@ -58,44 +59,75 @@ public class HerramientaController {
 
     @GetMapping("/herramienta/editar/{id}")
     public String editarHerramienta(
-
             @PathVariable Long id,
+            Model model,
+            RedirectAttributes redirectAttributes) {
 
-            Model model) {
+        try {
 
-        Herramienta herramienta =
+            Herramienta herramienta =
+                    herramientaRepository.buscarPorId(id);
 
-                herramientaRepository
-                        .buscarPorId(id);
+            model.addAttribute(
+                    "herramienta",
+                    herramienta);
 
-        if (herramienta == null) {
+            return "editar-herramienta";
+
+        } catch (Exception e) {
+
+            redirectAttributes.addFlashAttribute(
+                    "error",
+                    "No se pudo editar la herramienta");
 
             return "redirect:/herramienta/lista";
         }
-
-        model.addAttribute(
-                "herramienta",
-                herramienta);
-
-        return "editar-herramienta";
     }
 
     @PostMapping("/herramienta/actualizar")
     public String actualizarHerramienta(
-            Herramienta herramienta) {
+            Herramienta herramienta,
+            RedirectAttributes redirectAttributes) {
 
-        herramientaRepository
-                .actualizar(herramienta);
+        try {
+
+            herramientaRepository.actualizar(herramienta);
+
+            redirectAttributes.addFlashAttribute(
+                    "mensaje",
+                    "Herramienta actualizada correctamente");
+
+        } catch (Exception e) {
+
+            redirectAttributes.addFlashAttribute(
+                    "error",
+                    "No se pudo actualizar la herramienta");
+
+        }
 
         return "redirect:/herramienta/lista";
     }
 
     @GetMapping("/herramienta/eliminar/{id}")
     public String eliminarHerramienta(
-            @PathVariable Long id) {
+            @PathVariable Long id,
+            RedirectAttributes redirectAttributes) {
 
-        herramientaRepository
-                .eliminar(id);
+        try {
+
+            herramientaRepository.eliminar(id);
+
+            redirectAttributes.addFlashAttribute(
+                    "mensaje",
+                    "Herramienta eliminada correctamente");
+
+        } catch (Exception e) {
+
+            redirectAttributes.addFlashAttribute(
+                    "error",
+                    "No se puede eliminar la herramienta porque está asignada");
+
+        }
 
         return "redirect:/herramienta/lista";
     }

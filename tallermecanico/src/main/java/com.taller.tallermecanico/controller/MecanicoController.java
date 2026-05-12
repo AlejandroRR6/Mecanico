@@ -64,8 +64,9 @@ public class MecanicoController {
         return "editar-mecanico";
     }
 
-    @PostMapping("/actualizar")
-    public String actualizarMecanico(Mecanico mecanico) {
+    @PostMapping("/mecanicos/actualizar")
+    public String actualizarMecanico(
+            Mecanico mecanico) {
 
         mecanicoRepository.actualizar(mecanico);
 

@@ -81,6 +81,24 @@
 
     </h1>
 
+    <!-- MENSAJE EXITO -->
+
+    <div th:if="${mensaje}"
+         class="alert alert-success">
+
+        <span th:text="${mensaje}"></span>
+
+    </div>
+
+    <!-- MENSAJE ERROR -->
+
+    <div th:if="${error}"
+         class="alert alert-danger">
+
+        <span th:text="${error}"></span>
+
+    </div>
+
     <!-- BOTON CREAR -->
 
     <a class="btn btn-success mb-3"
@@ -135,7 +153,7 @@
 
                    th:href=
                            "@{/herramienta/editar/{id}
-                   (id=${h.id})}">
+                           (id=${h.id})}">
 
                     Editar
 
@@ -147,11 +165,11 @@
 
                    onclick=
                            "return confirm(
-                   '¿Seguro que deseas eliminar esta herramienta?')"
+                           '¿Seguro que deseas eliminar esta herramienta?')"
 
                    th:href=
                            "@{/herramienta/eliminar/{id}
-                   (id=${h.id})}">
+                           (id=${h.id})}">
 
                     Eliminar
 
