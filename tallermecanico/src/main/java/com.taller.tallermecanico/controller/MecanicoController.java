@@ -45,7 +45,7 @@ public class MecanicoController {
 
         mecanicoRepository.guardar(mecanico);
 
-        return "redirect:/";
+        return "redirect:/mecanicos";
     }
 
 
@@ -114,21 +114,26 @@ public class MecanicoController {
     }
 
     @GetMapping("/mecanicos")
-    public String listarMecanicosPaginados(
-            @RequestParam(defaultValue = "0") int page,
+    public String listarMecanicos(
+
+            @RequestParam(defaultValue = "0")
+            int pagina,
+
             Model model) {
 
-        int limite = 5;
+        int tamaño = 5;
 
-        int offset = page * limite;
+        model.addAttribute(
+                "mecanicos",
 
-        model.addAttribute("mecanicos",
-                mecanicoRepository.listarPaginado(
-                        limite,
-                        offset));
+                mecanicoRepository
+                        .listarPaginados(
+                                pagina,
+                                tamaño));
 
-        model.addAttribute("paginaActual",
-                page);
+        model.addAttribute(
+                "paginaActual",
+                pagina);
 
         return "listar-mecanicos";
     }

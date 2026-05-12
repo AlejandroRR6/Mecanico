@@ -30,18 +30,23 @@ public class MecanicoRepository implements DAO<Mecanico> {
 
     }
 
-    public List<Mecanico> listarPaginado(int limite,
-                                         int offset) {
+    public List<Mecanico> listarPaginados(
+            int pagina,
+            int tamaño) {
+
+        int inicio = pagina * tamaño;
 
         String sql = """
-            SELECT * FROM mecanico
-            LIMIT ? OFFSET ?
+            SELECT *
+            FROM mecanico
+            LIMIT ?, ?
             """;
 
-        return jdbcTemplate.query(sql,
+        return jdbcTemplate.query(
+                sql,
                 new MecanicoRowMapper(),
-                limite,
-                offset);
+                inicio,
+                tamaño);
     }
 
     @Override
@@ -104,10 +109,41 @@ public class MecanicoRepository implements DAO<Mecanico> {
     @Override
     public void eliminar(Long id) {
 
-        String sql = "DELETE FROM mecanico WHERE id = ?";
+        // eliminar certificados relacionados
 
-        jdbcTemplate.update(sql, id);
+        String sqlCertificados = """
+            DELETE FROM certificado_mecanico
+            WHERE mecanico_id = ?
+            """;
 
+        jdbcTemplate.update(sqlCertificados, id);
+
+        // eliminar órdenes relacionadas
+
+        String sqlOrdenes = """
+            DELETE FROM orden_reparacion
+            WHERE mecanico_id = ?
+            """;
+
+        jdbcTemplate.update(sqlOrdenes, id);
+
+        // eliminar asignaciones relacionadas
+
+        String sqlAsignaciones = """
+            DELETE FROM herramienta_asignada
+            WHERE mecanico_id = ?
+            """;
+
+        jdbcTemplate.update(sqlAsignaciones, id);
+
+        // ahora sí eliminar mecánico
+
+        String sqlMecanico = """
+            DELETE FROM mecanico
+            WHERE id = ?
+            """;
+
+        jdbcTemplate.update(sqlMecanico, id);
     }
 
     public static class MecanicoRowMapper implements RowMapper<Mecanico> {
